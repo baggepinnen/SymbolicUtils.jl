@@ -54,8 +54,8 @@ function ^(a::BasicSymbolic{T}, b::Union{AbstractArray{<:Number}, Number, BasicS
     if !_numeric_or_arrnumeric_symtype(a) || !_numeric_or_arrnumeric_symtype(b)
         throw(MethodError(^, (a, b)))
     end
-    isconst(a) && return Const{T}(^(unwrap_const(a), b))
     b = unwrap_const(unwrap(b))
+    isconst(a) && return Const{T}(^(unwrap_const(a), b))
     sha = shape(a)
     shb = shape(b)
     newshape = promote_shape(^, sha, shb)
